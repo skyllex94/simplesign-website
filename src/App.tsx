@@ -16,7 +16,10 @@ function Navbar() {
       padding: '1rem 0'
     }}>
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Link to="/" style={{ fontSize: '1.25rem', fontWeight: 'bold' }}>SimpleSign</Link>
+        <Link to="/" style={{ fontSize: '1.25rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <img src="/icon.jpg" alt="SimpleSign Icon" style={{ height: '32px', width: '32px', borderRadius: '8px' }} />
+          SimpleSign
+        </Link>
         <div style={{ display: 'flex', gap: '2rem' }}>
           <Link to="/">Home</Link>
           <Link to="/privacy-policy">Privacy</Link>
