@@ -1,9 +1,0 @@
-/* App specific overrides if needed, otherwise empty as we used index.css */
-.home-page {
-  animation: fadeIn 0.5s ease-in;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}

@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# SimpleSign Website — Next.js Static Export
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SEO-optimized marketing site for **Document Signer: SimpleSign** (iOS app by Zion Studios LLC).
+Built with Next.js 15 App Router + `output: export` → pure static HTML in `out/` for Netlify / Cloudflare.
 
-Currently, two official plugins are available:
+**Live:** https://simplesign.store
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## React Compiler
+- Next.js 15, React 19, TypeScript
+- App Router, no client-side router needed
+- Vanilla CSS (`app/globals.css`, same look as before)
+- Per-page Metadata API, OG/Twitter, canonical, JSON-LD
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Commands
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev    # http://localhost:3000
+npm run build  # static export to out/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## SEO features
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Pre-rendered HTML per route (no empty `#root` — crawler-friendly)
+- Per-page `<title>` + `<meta description>` + canonical:
+  - `/` — Sign PDFs, Scan & Backup on iPhone
+  - `/privacy-policy/` — Privacy Policy
+  - `/terms-of-service/` — Terms of Service
+- Open Graph + Twitter large image, `theme-color`, manifest, icons
+- `sitemap.xml` + `robots.txt` generated from `app/sitemap.ts` / `app/robots.ts`
+- JSON-LD: `Organization`, `WebSite`, `SoftwareApplication` (iOS), `FAQPage`
+- Semantic HTML: one `h1` per page, `h2/h3` hierarchy, FAQ + How-it-works sections for keywords
+- Google Search Console verification preserved
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Deploy
+
+### Netlify
+- Build command: `npm run build`
+- Publish directory: `out`
+- `netlify.toml` already configured. Custom domain: `simplesign.store`.
+
+### Cloudflare Pages
+- Framework preset: Next.js (Static HTML Export)
+- Build command: `npm run build`
+- Output: `out`
+- Add custom domain `simplesign.store` + enforce HTTPS.
+
+## TODO for even better SEO
+
+1. Create `public/og-cover.jpg` (1200×630) and switch `lib/site.ts` `ogImage` to it.
+2. Add App Store screenshots / demo video with descriptive `alt` text.
+3. Add blog/changelog routes later — each new `app/<slug>/page.tsx` auto-appears in sitemap.
+4. Submit `https://simplesign.store/sitemap.xml` in Google Search Console.
