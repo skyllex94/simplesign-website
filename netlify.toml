@@ -20,3 +20,12 @@
   [headers.values]
     Content-Type = "application/xml"
     Cache-Control = "public, max-age=86400"
+
+# Canonical host: permanently redirect the Netlify subdomain to simplesign.store.
+# Host-specific `from` means deploy previews (*--simplesign-app.netlify.app)
+# and branch deploys are unaffected — only the production subdomain redirects.
+[[redirects]]
+  from = "https://simplesign-app.netlify.app/*"
+  to = "https://simplesign.store/:splat"
+  status = 301
+  force = true
