@@ -128,6 +128,22 @@ h1, h2, h3, h4, h5, h6 {
   color: white;
 }
 
+/* Button rows: side-by-side on desktop, stacked full-width on phones */
+.btn-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .btn-row {
+    flex-direction: column;
+  }
+  .btn-row .btn {
+    width: 100%;
+  }
+}
+
 .btn-secondary {
   background-color: var(--card-bg);
   border-color: var(--border-color);
@@ -250,7 +266,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Sections */
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 1.5rem;
   margin-top: 2.5rem;
 }
@@ -336,7 +352,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .pro-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 1.5rem;
   margin-top: 2.5rem;
   text-align: left;
@@ -419,6 +435,97 @@ h1, h2, h3, h4, h5, h6 {
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* Navbar */
+.site-nav {
+  position: sticky;
+  top: 0;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1000;
+  padding: 0.85rem 0;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-brand {
+  font-size: 1.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.nav-toggle {
+  display: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--heading-color);
+}
+
+.mobile-menu {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.9rem;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.mobile-menu a:not(.btn) {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.6rem;
+  font-weight: 700;
+}
+
+.mobile-menu a:not(.btn):hover {
+  background: var(--bg-color);
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tool-card {
+    padding: 1.25rem;
+  }
+  .cta-band {
+    padding: 2rem 1.25rem;
+  }
+  .dropzone {
+    padding: 2rem 1rem;
+  }
+  .hero-title {
+    font-size: 2.2rem;
+  }
 }
 
 @media (max-width: 900px) {
