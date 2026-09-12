@@ -38,6 +38,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html, body {
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-color);
@@ -329,7 +333,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .steps-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 1.25rem;
   text-align: left;
   margin-top: 2rem;
@@ -563,6 +567,14 @@ h1, h2, h3, h4, h5, h6 {
 .dropzone.dragover {
   border-color: var(--primary-color);
   background: color-mix(in srgb, var(--primary-color) 6%, transparent);
+}
+
+/* Tool form controls must never force horizontal overflow on narrow screens */
+.tool-card input[type="text"],
+.tool-card input[type="number"],
+.tool-card input:not([type]) {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .preset-row {
